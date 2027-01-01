@@ -1,0 +1,193 @@
+/* Village Research institutional visual system. Original research/data and model logic remain in their modules. */
+@font-face{font-family:Inter;src:url('/assets/inter-400.woff') format('woff');font-style:normal;font-weight:100 500;font-display:swap}
+@font-face{font-family:Inter;src:url('/assets/inter-700.woff') format('woff');font-style:normal;font-weight:600 900;font-display:swap}
+:root{--vr-obsidian:#101010;--vr-paper:#F5F2EA;--vr-surface:#fffefa;--vr-forest:#234D3C;--vr-graphite:#3f4842;--vr-muted:#606a62;--vr-rule:#dfded5;--vr-sage:#a0b8a7;--vr-amber:#9b651e;--vr-tint:#edf1eb;--vr-radius:9px}
+body[data-vr-page]{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--vr-paper);color:var(--vr-obsidian);--green:var(--vr-forest);--muted:var(--vr-muted);--line:var(--vr-rule);--tint:var(--vr-tint);font-size:14px;line-height:1.5;letter-spacing:-.008em}
+body[data-vr-page] a{color:var(--vr-forest);text-underline-offset:3px}
+body[data-vr-page] button,body[data-vr-page] input,body[data-vr-page] select,body[data-vr-page] textarea{font-family:inherit}
+body[data-vr-page] a:focus-visible,body[data-vr-page] button:focus-visible,body[data-vr-page] input:focus-visible,body[data-vr-page] select:focus-visible,body[data-vr-page] summary:focus-visible{outline:2px solid #6c9f84;outline-offset:3px}
+body[data-vr-page] button{transition:background .16s ease,border-color .16s ease,color .16s ease;opacity:1}
+body[data-vr-page] button:hover{opacity:1;filter:none}
+body[data-vr-page] h1,body[data-vr-page] h2,body[data-vr-page] h3{letter-spacing:-.035em;line-height:1.2}
+body[data-vr-page] p{overflow-wrap:anywhere}
+body[data-vr-page] .metricvalue,body[data-vr-page] output,body[data-vr-page] .price,body[data-vr-page] td,body[data-vr-page] .controlTop{font-variant-numeric:tabular-nums}
+body[data-vr-page] .eyebrow,body[data-vr-page] .tag{font-size:11px;font-weight:700;letter-spacing:.09em;color:#5b6a61;text-transform:uppercase}
+body[data-vr-page] .sub,body[data-vr-page] .quiet,body[data-vr-page] .footnote,body[data-vr-page] .metriclabel{color:var(--vr-muted)}
+body[data-vr-page] .footnote{font-size:12px;line-height:1.65;max-width:95ch}
+body[data-vr-page] .pill{border:1px solid var(--vr-rule);color:var(--vr-muted);background:var(--vr-paper);border-radius:5px;padding:5px 9px}
+body[data-vr-page] input[type=range]{accent-color:var(--vr-forest)}
+body[data-vr-page] .vr-breadcrumb{color:#58685e!important;font-size:11px!important;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 9px!important}
+body[data-vr-page] .vr-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:29px 0 24px;border-bottom:1px solid var(--vr-rule)}
+body[data-vr-page] .vr-intro h1{margin:0;font-size:clamp(32px,4vw,48px);font-weight:700;line-height:1.03;letter-spacing:-.06em}
+body[data-vr-page] .vr-intro p:not(.vr-breadcrumb){margin:10px 0 0;color:var(--vr-muted);font-size:14px}
+body[data-vr-page] .vr-intro-link{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;border:1px solid #b7c8b9;border-radius:6px;padding:10px 13px;font-size:12px;font-weight:700;text-decoration:none;background:var(--vr-surface)}
+body[data-vr-page] .vr-intro-link:hover{background:var(--vr-tint)}
+body[data-vr-page=ai] main,body[data-vr-page=energy] main{max-width:1440px;padding-inline:36px}
+body[data-vr-page=ai]>header,body[data-vr-page=energy]>.masthead{background:var(--vr-obsidian);border:0;color:var(--vr-paper)}
+body[data-vr-page=ai] .head,body[data-vr-page=energy] .masthead-inner{max-width:1440px;min-height:68px;height:68px;padding-inline:36px}
+body[data-vr-page=ai] .brand,body[data-vr-page=energy] .brand{gap:13px;color:var(--vr-paper)}
+body[data-vr-page=ai] .vmark,body[data-vr-page=energy] .brand img{background:var(--vr-paper);border-radius:7px;width:42px;height:42px;flex-basis:42px}
+body[data-vr-page=ai] .vmark img{width:40px!important;height:40px!important}
+body[data-vr-page=ai] .brandname,body[data-vr-page=energy] .brand span{font-weight:700;font-size:17px;letter-spacing:-.04em}
+body[data-vr-page=ai] .iren{color:#c0d6c6;font-size:19px}
+body[data-vr-page=ai] .right{color:#c1c7bd}
+body[data-vr-page=ai] .divider{background:#4e534d;height:24px}
+body[data-vr-page] .vr-division-nav{display:flex;flex-wrap:nowrap;align-items:center;gap:26px;border-bottom:1px solid var(--vr-rule);padding:0;overflow-x:auto;scrollbar-width:thin}
+body[data-vr-page] .vr-division-nav a{padding:15px 0 13px;white-space:nowrap;color:var(--vr-muted);font-size:13px;font-weight:700}
+body[data-vr-page] .vr-division-nav a[aria-current=page]{color:var(--vr-forest);border-bottom-color:var(--vr-forest)}
+/* AI company desk */
+body[data-vr-page=ai] nav.companynav{display:flex;flex-wrap:nowrap;gap:8px;padding:16px 0 0;overflow:auto;scrollbar-width:thin}
+body[data-vr-page=ai] nav.companynav button:is([id],[data-company]){display:flex;flex-direction:row;flex:1 0 130px;min-width:130px;align-items:center;justify-content:flex-start;gap:9px!important;padding:9px 12px!important;text-align:left;border:1px solid var(--vr-rule);border-radius:6px;background:var(--vr-surface);color:var(--vr-obsidian);min-height:58px;white-space:nowrap}
+body[data-vr-page=ai] nav.companynav button.selected{background:var(--vr-forest);border-color:var(--vr-forest);color:white}
+body[data-vr-page=ai] nav.companynav button:not(.selected):hover{border-color:#8cab97;background:var(--vr-tint)}
+body[data-vr-page=ai] nav.companynav button small{margin-top:2px;color:#626e65;font-size:10px;white-space:normal;text-align:left}
+body[data-vr-page=ai] nav.companynav button.selected small{color:#e0e9e2}
+body[data-vr-page=ai] nav.companynav button img{width:36px!important;height:30px!important;max-width:36px!important;background:#fff;padding:3px;border-radius:4px;object-fit:contain;flex-shrink:0}
+body[data-vr-page=ai] nav.companynav #cipherTab>span{text-align:left}
+body[data-vr-page=ai] nav.companynav button[data-company=ALL]{flex-basis:104px;min-width:104px;justify-content:center}
+body[data-vr-page=ai] .vr-company-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,auto);align-items:end;gap:20px;padding:22px 0 18px;scroll-margin-top:10px}
+body[data-vr-page=ai] .vr-company-strip h2{font-size:30px;margin:0;letter-spacing:-.055em}
+body[data-vr-page=ai] .vr-company-strip p:not(.vr-breadcrumb){margin:5px 0 0;color:var(--vr-muted);font-size:13px}
+body[data-vr-page=ai] .vr-provenance{text-align:right}
+body[data-vr-page=ai] .vr-state{display:inline-flex;align-items:center;border:1px solid transparent;border-radius:4px;padding:4px 7px;margin-left:4px;font-size:10px;font-weight:700;white-space:nowrap}
+body[data-vr-page=ai] .vr-verified{background:#e3ede4;color:#234d3c;border-color:#c7d9ca}
+body[data-vr-page=ai] .vr-guidance{background:#f3e8d3;color:#805311;border-color:#e5d5b6}
+body[data-vr-page=ai] .vr-model{background:#eae9e4;color:#4f5551;border-color:#d5d6cf}
+body[data-vr-page=ai] .vr-provenance p{font-size:11px!important}
+body[data-vr-page=ai] .vrResearchNav{position:sticky;top:0;z-index:12;overflow:auto;background:var(--vr-paper);padding:0;gap:0;border-top:1px solid var(--vr-rule);border-bottom:1px solid var(--vr-rule);scrollbar-width:thin}
+body[data-vr-page=ai] .vrResearchNav button.secondary{background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;padding:13px 14px;color:var(--vr-muted);font-weight:700;font-size:12px;white-space:nowrap}
+body[data-vr-page=ai] .vrResearchNav button.secondary:hover{background:#e9e8df;color:var(--vr-forest)}
+body[data-vr-page=ai] .vrResearchNav button[aria-pressed=true]{background:transparent;color:var(--vr-forest);border-color:var(--vr-forest)}
+body[data-vr-page=ai] #individualResearch,body[data-vr-page=ai] #peerSummary{min-width:0}
+body[data-vr-page=ai] .settingsbar,body[data-vr-page=ai] .market,body[data-vr-page=ai] #institutionalOwnership,body[data-vr-page=ai] .peerSummary{padding:22px 24px;background:var(--vr-surface);border:1px solid var(--vr-rule);border-radius:var(--vr-radius);margin:16px 0!important;scroll-margin-top:72px}
+body[data-vr-page=ai] .settingsbar h2,body[data-vr-page=ai] #institutionalOwnership h2{font-size:22px;line-height:1.18}
+body[data-vr-page=ai] .market h1{font-size:27px}
+body[data-vr-page=ai] .sectionhead{gap:12px}
+body[data-vr-page=ai] .metriclabel{font-size:12px;line-height:1.35;margin-bottom:6px}
+body[data-vr-page=ai] .metrics{gap:16px;margin:22px 0}
+body[data-vr-page=ai] .metric{min-width:0;border-color:var(--vr-rule)}
+body[data-vr-page=ai] .metricvalue{font-size:clamp(19px,2.4vw,28px);overflow-wrap:anywhere}
+body[data-vr-page=ai] .overview .price{font-size:clamp(34px,5.2vw,50px)}
+body[data-vr-page=ai] .overview{margin-top:22px}
+body[data-vr-page=ai] .chartarea{height:335px}
+body[data-vr-page=ai] .chartlegend{flex-wrap:wrap;line-height:1.4}
+body[data-vr-page=ai] .canvasbox{border:0;margin-bottom:12px}
+body[data-vr-page=ai] .tabs{border-color:var(--vr-rule);gap:24px}
+body[data-vr-page=ai] .tab{color:var(--vr-muted)}
+body[data-vr-page=ai] .tab.active,.tab:hover{color:var(--vr-forest)}
+body[data-vr-page=ai] .tab.active:after{background:var(--vr-forest)}
+body[data-vr-page=ai] .peerCard,body[data-vr-page=ai] .partnerCard,body[data-vr-page=ai] .learnStep,body[data-vr-page=ai] .learnChain>div,body[data-vr-page=ai] .mrStageCard{background:var(--vr-surface);border-color:var(--vr-rule);border-radius:6px;padding:15px;min-width:0;overflow-wrap:anywhere}
+body[data-vr-page=ai] .peerCard p{color:var(--vr-muted)}
+body[data-vr-page=ai] .peergrid{gap:10px}
+body[data-vr-page=ai] .qtable td,body[data-vr-page=ai] .qtable th,body[data-vr-page=ai] .io-table th,body[data-vr-page=ai] .io-table td{padding:11px 10px;border-bottom-color:var(--vr-rule);font-size:12px}
+body[data-vr-page=ai] .qtable th,body[data-vr-page=ai] .io-table th{color:var(--vr-graphite);background:#efeee7}
+body[data-vr-page=ai] .qtablewrap,body[data-vr-page=ai] .io-scroll{max-width:100%;overflow:auto}
+body[data-vr-page=ai] .qbar i,body[data-vr-page=ai] .qtrack i{background:var(--vr-forest);border-radius:3px}
+body[data-vr-page=ai] .qbar>div,body[data-vr-page=ai] .qtrack{background:#e5e8df;border-radius:3px}
+body[data-vr-page=ai] button.cta,body[data-vr-page=ai] button.secondary{border-radius:5px;font-size:12px;padding:10px 14px}
+body[data-vr-page=ai] button.cta{background:var(--vr-forest);border-color:var(--vr-forest)}
+body[data-vr-page=ai] button.cta:hover{background:#173b2b}
+body[data-vr-page=ai] button.secondary{background:#f3f3ec;border-color:var(--vr-rule);color:var(--vr-graphite)}
+body[data-vr-page=ai] button.secondary:hover{background:#e6ebe3}
+body[data-vr-page=ai] #q1earnings h3,body[data-vr-page=ai] #crwvEarnings h3,body[data-vr-page=ai] #nbisEarnings h3{margin-top:24px}
+body[data-vr-page=ai] #irenFundingLab .fl-hero{background:var(--vr-forest);border-radius:8px 8px 0 0}
+body[data-vr-page=ai] #irenFundingLab .fl-body{border-radius:0 0 8px 8px}
+body[data-vr-page=ai] .weekly-brief{border-color:var(--vr-rule);border-radius:var(--vr-radius);background:var(--vr-surface);margin:22px 0!important}
+body[data-vr-page=ai] .week-head{background:#ecece3;border-bottom-color:var(--vr-rule)}
+body[data-vr-page=ai] .weekly-brief summary{min-height:49px;font-size:13px}
+body[data-vr-page=ai] .weekly-brief details[open],body[data-vr-page=ai] .weekly-brief summary:hover{background:#f4f6ed}
+body[data-vr-page=ai] #nvidia-intelligence{border-top-color:var(--vr-rule)!important}
+body[data-vr-page=ai] .vr-hypothetical .pill{background:#eeeae2}
+body[data-vr-page=ai] .vr-market-quotes{padding-block:16px}
+body[data-vr-page=ai] .vr-market-quotes h2{font-size:16px}
+body[data-vr-page=ai] .vr-chart-tip{position:absolute;z-index:10;pointer-events:none;background:#101c15;color:#fff;border:1px solid #334b3a;border-radius:6px;padding:10px 12px;font-size:12px;box-shadow:0 4px 14px #0002;max-width:calc(100% - 20px);white-space:nowrap;font-variant-numeric:tabular-nums}
+body[data-vr-page=ai] .vr-chart-tip strong{display:block;color:#c6e1cc;margin-top:4px}
+body[data-vr-page=ai] .chartarea canvas{outline-offset:4px}
+body[data-vr-page=ai] .chartarea:focus-within .vr-chart-tip{display:block}
+body[data-vr-page=ai] :is(#q1earnings,#crwvEarnings,#nbisEarnings,#cipherResearch,#marvellResearch,#micronResearch,#irenAcquisition,#partnerships) :is(h2,h3){scroll-margin-top:76px}
+/* Market dashboard */
+body[data-vr-page=dashboard] aside{width:232px;background:var(--vr-obsidian);color:var(--vr-paper);border:0;padding:21px 15px}
+body[data-vr-page=dashboard] aside .brand{padding:0 2px 13px;align-items:center;gap:9px}
+body[data-vr-page=dashboard] aside .brand img{width:44px;height:44px;border-radius:6px;background:var(--vr-paper);padding:2px}
+body[data-vr-page=dashboard] aside strong{font-size:17px;font-weight:700;letter-spacing:-.04em;line-height:1.15}
+body[data-vr-page=dashboard] aside nav{margin-top:18px}
+body[data-vr-page=dashboard] aside small{color:#a3aca2;font-size:10px;margin:18px 12px 5px;letter-spacing:.11em}
+body[data-vr-page=dashboard] aside a{color:#d1d6cd;font-size:13px;border-radius:4px;padding:10px 12px;white-space:nowrap}
+body[data-vr-page=dashboard] aside a:hover,body[data-vr-page=dashboard] aside a.active{color:#fff;background:#234d3c;box-shadow:inset 3px 0 #a4bda8;text-decoration:none}
+body[data-vr-page=dashboard] header{margin-left:232px;background:var(--vr-surface);border-bottom:1px solid var(--vr-rule);padding:12px 28px;min-height:60px;color:var(--vr-obsidian)}
+body[data-vr-page=dashboard] .vr-dash-links{display:flex;align-items:center;gap:20px}
+body[data-vr-page=dashboard] .vr-dash-links a{font-size:12px;text-decoration:none;font-weight:700;color:var(--vr-muted);white-space:nowrap}
+body[data-vr-page=dashboard] .vr-dash-links a[aria-current=page]{color:var(--vr-forest);border-bottom:2px solid var(--vr-forest)}
+body[data-vr-page=dashboard] main{margin-left:232px;max-width:1800px;padding:26px 28px 58px}
+body[data-vr-page=dashboard] .vr-dashboard-intro{padding-top:0}
+body[data-vr-page=dashboard] .desk{grid-template-columns:minmax(0,1fr) 235px;gap:14px;margin-top:18px}
+body[data-vr-page=dashboard] .desk>div,body[data-vr-page=dashboard] .watch,body[data-vr-page=dashboard] main>section{background:var(--vr-surface);border:1px solid var(--vr-rule);border-radius:var(--vr-radius);padding:19px;min-width:0}
+body[data-vr-page=dashboard] .watch{max-height:460px}
+body[data-vr-page=dashboard] .watch button{background:var(--vr-surface);border-color:var(--vr-rule);color:var(--vr-graphite);text-align:left}
+body[data-vr-page=dashboard] .watch button[aria-pressed=true],body[data-vr-page=dashboard] .watch button:hover{background:#e6ede4;color:var(--vr-forest)}
+body[data-vr-page=dashboard] .chart{height:370px;border:1px solid var(--vr-rule);border-radius:6px;background:white}
+body[data-vr-page=dashboard] .grid{gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}
+body[data-vr-page=dashboard] .tile{border:1px solid var(--vr-rule);border-radius:6px;background:white;padding:13px}
+body[data-vr-page=dashboard] .tile h3{margin:0 0 7px;font-size:15px}
+body[data-vr-page=dashboard] main>section h2{font-size:23px;margin:0 0 12px}
+body[data-vr-page=dashboard] main>section p,body[data-vr-page=dashboard] small{color:var(--vr-muted)}
+body[data-vr-page=dashboard] button:not(.tile):not(.watch button){border-radius:5px;background:var(--vr-forest);color:white}
+body[data-vr-page=dashboard] input,body[data-vr-page=dashboard] select,body[data-vr-page=dashboard] textarea{background:white;border-radius:5px;border-color:#bfc9bf}
+body[data-vr-page=dashboard] #factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}
+body[data-vr-page=dashboard] #factors label{display:grid;gap:5px;font-size:12px;margin:5px 0}
+body[data-vr-page=dashboard] #factors input{width:100%}
+body[data-vr-page=dashboard] #risk td input{width:100%;min-width:72px}
+body[data-vr-page=dashboard] .scroll{max-width:100%;overflow-x:auto}
+body[data-vr-page=dashboard] td,body[data-vr-page=dashboard] th{border-color:var(--vr-rule);padding:10px}
+body[data-vr-page=dashboard] th{background:#eeeee6;color:var(--vr-graphite)}
+body[data-vr-page=dashboard] output{color:var(--vr-forest);font-size:32px}
+body[data-vr-page=dashboard] #answer:not(:empty){background:var(--vr-tint);border-left:3px solid var(--vr-forest);padding:12px 14px}
+body[data-vr-page=dashboard] .vr-chart-source{font-size:12px;margin-left:6px;font-weight:700}
+/* Energy research */
+body[data-vr-page=energy] .intro{padding:28px 0 18px}
+body[data-vr-page=energy] .intro h1{font-size:clamp(33px,4vw,48px);line-height:1.08;letter-spacing:-.058em}
+body[data-vr-page=energy] .intro .section-nav{margin-top:18px;gap:7px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:7px;scrollbar-width:thin}
+body[data-vr-page=energy] .section-nav a{white-space:nowrap;text-decoration:none;background:var(--vr-surface);border:1px solid var(--vr-rule);border-radius:5px;padding:8px 10px;color:var(--vr-graphite);font-size:12px;font-weight:700}
+body[data-vr-page=energy] .section-nav a:hover{background:#e5ece2;color:var(--vr-forest)}
+body[data-vr-page=energy] .section{background:var(--vr-surface);border:1px solid var(--vr-rule);border-radius:var(--vr-radius);padding:22px 24px;margin:14px 0 18px;min-width:0;scroll-margin-top:16px}
+body[data-vr-page=energy] .section h2{font-size:24px}
+body[data-vr-page=energy] .summary-card,body[data-vr-page=energy] .topic,body[data-vr-page=energy] .scenario{background:var(--vr-surface);border-color:var(--vr-rule);border-radius:6px;padding:13px 15px}
+body[data-vr-page=energy] .scenario[aria-current=true]{background:#e6eee4;border-color:#89aa91}
+body[data-vr-page=energy] .summary-grid,body[data-vr-page=energy] .topic-grid,body[data-vr-page=energy] .scenario-grid{gap:10px}
+body[data-vr-page=energy] .chart-track{background:#e7ebe1;border-radius:3px}
+body[data-vr-page=energy] .chart-bar:not(.negative):not(.projected){background:var(--vr-forest)}
+body[data-vr-page=energy] .chart-bar.projected{border-color:var(--vr-forest)}
+body[data-vr-page=energy] th{background:#edede5;color:var(--vr-graphite)}
+body[data-vr-page=energy] .identity img{background:white;border-radius:3px;padding:2px}
+body[data-vr-page=energy] #energy-profile .profile-section{scroll-margin-top:18px}
+body[data-vr-page=energy] select,body[data-vr-page=energy] button,body[data-vr-page=energy] input[type=number],body[data-vr-page=energy] input[type=search]{border-radius:5px;border-color:#bfc9bf}
+body[data-vr-page=energy] button[aria-pressed=true]{background:var(--vr-forest);border-color:var(--vr-forest)}
+body[data-vr-page=energy] .contract-list{gap:10px}
+body[data-vr-page=energy] .model-result{color:var(--vr-forest)}
+@media(max-width:1000px){body[data-vr-page=ai] main,body[data-vr-page=energy] main,body[data-vr-page=ai] .head,body[data-vr-page=energy] .masthead-inner{padding-inline:22px}body[data-vr-page=dashboard] .desk{grid-template-columns:minmax(0,1fr) 190px}body[data-vr-page=dashboard] .vr-dash-links{gap:12px}}
+@media(max-width:800px){body[data-vr-page=dashboard] aside{position:static;width:100%;padding:12px 15px}body[data-vr-page=dashboard] aside .brand{padding:0}body[data-vr-page=dashboard] aside nav{margin:10px 0 0;scrollbar-width:thin}body[data-vr-page=dashboard] aside small{display:none}body[data-vr-page=dashboard] header,body[data-vr-page=dashboard] main{margin-left:0;padding:15px}body[data-vr-page=dashboard] header{position:static;flex-wrap:wrap;gap:10px;min-height:0}body[data-vr-page=dashboard] .desk{grid-template-columns:1fr}body[data-vr-page=dashboard] .watch{max-height:265px}body[data-vr-page=dashboard] .chart{height:300px}}
+@media(max-width:700px){body[data-vr-page=ai] main,body[data-vr-page=energy] main,body[data-vr-page=ai] .head,body[data-vr-page=energy] .masthead-inner{padding-inline:15px}body[data-vr-page=ai] .head,body[data-vr-page=energy] .masthead-inner{min-height:58px;height:58px}body[data-vr-page] .vr-division-nav{gap:20px}body[data-vr-page] .vr-division-nav a{font-size:12px}body[data-vr-page] .vr-intro{padding:21px 0 18px;align-items:flex-start;flex-direction:column}body[data-vr-page] .vr-intro-link{font-size:11px;padding:7px 10px}body[data-vr-page=ai] .vr-company-strip{grid-template-columns:1fr;gap:11px;padding:18px 0 14px}body[data-vr-page=ai] .vr-company-strip h2{font-size:27px}body[data-vr-page=ai] .vr-provenance{text-align:left}body[data-vr-page=ai] .vr-state{margin:0 4px 4px 0;font-size:10px}body[data-vr-page=ai] .vrResearchNav button.secondary{padding:11px 11px}body[data-vr-page=ai] nav.companynav button:is([id],[data-company]){min-height:50px;flex-basis:130px}body[data-vr-page=ai] .settingsbar,body[data-vr-page=ai] .market,body[data-vr-page=ai] #institutionalOwnership,body[data-vr-page=ai] .peerSummary,body[data-vr-page=energy] .section{padding:16px 14px;margin-top:12px!important}body[data-vr-page=ai] .settingsbar h2{font-size:19px}body[data-vr-page=ai] .market h1{font-size:23px}body[data-vr-page=ai] .chartarea{height:260px}body[data-vr-page=ai] .qtable th,body[data-vr-page=ai] .qtable td{white-space:normal}body[data-vr-page=ai] .metric{padding-right:5px}body[data-vr-page=ai] .metrics{gap:14px 10px}body[data-vr-page=ai] .brandname{font-size:15px}body[data-vr-page=ai] .brand{gap:9px}body[data-vr-page=ai] .iren{font-size:16px}body[data-vr-page=energy] .section h2{font-size:22px}body[data-vr-page=energy] .section-heading{align-items:flex-start;flex-direction:column}body[data-vr-page=energy] .intro{padding-top:22px}}
+@media(max-width:400px){body[data-vr-page=ai] .vr-company-strip .vr-provenance p{font-size:10px!important}body[data-vr-page=ai] .qbar{grid-template-columns:62px minmax(0,1fr) 48px;gap:8px}body[data-vr-page=ai] .controlTop{flex-wrap:wrap}body[data-vr-page=dashboard] #question{width:100%;margin-bottom:8px}body[data-vr-page=dashboard] .vr-dash-links{flex-wrap:wrap;gap:9px 14px}}
+@media(prefers-reduced-motion:reduce){body[data-vr-page] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Concise, dated financial snapshot and disclosed balance-sheet structure. */
+body[data-vr-page=ai] .vr-snapshot{border:1px solid var(--vr-rule);border-radius:7px;background:var(--vr-surface);padding:15px 18px;margin:14px 0}
+body[data-vr-page=ai] .vr-snapshot-date{margin:0 0 10px;color:var(--vr-muted);font-size:11px;font-weight:700;letter-spacing:.025em}
+body[data-vr-page=ai] .vr-snapshot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 16px}
+body[data-vr-page=ai] .vr-snapshot-grid>div{display:grid;gap:4px;border-left:1px solid var(--vr-rule);padding-left:13px;min-width:0}
+body[data-vr-page=ai] .vr-snapshot-grid span{font-size:12px;color:var(--vr-muted)}
+body[data-vr-page=ai] .vr-snapshot-grid strong{font-size:clamp(19px,2.3vw,28px);font-variant-numeric:tabular-nums;color:var(--vr-forest);letter-spacing:-.045em;line-height:1.17}
+body[data-vr-page=ai] .vr-snapshot small{display:block;font-size:10px;line-height:1.5;margin-top:12px;color:var(--vr-muted)}
+body[data-vr-page=ai] .vr-ticker-fallback{background:#e4eae1;color:var(--vr-forest);border:1px solid #c9d4c8;font:700 10px Inter,sans-serif;min-width:28px;padding:5px;border-radius:4px;text-align:center}
+body[data-vr-page=ai] .vr-book{margin:18px 0;padding:16px;border:1px solid var(--vr-rule);border-radius:6px;background:var(--vr-surface)}
+body[data-vr-page=ai] .vr-book .vr-book-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body[data-vr-page=ai] .vr-book h4{margin:0;color:var(--vr-obsidian);font-size:16px;letter-spacing:-.02em}
+body[data-vr-page=ai] .vr-book-controls{display:flex;gap:4px}
+body[data-vr-page=ai] .vr-book-controls button{font-size:11px;padding:6px 9px;border:1px solid var(--vr-rule);background:var(--vr-paper);color:var(--vr-graphite);border-radius:4px}
+body[data-vr-page=ai] .vr-book-controls button[aria-pressed=true]{background:var(--vr-forest);color:white;border-color:var(--vr-forest)}
+body[data-vr-page=ai] .vr-book-bar{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:13px 0 9px;background:#e8eae3}
+body[data-vr-page=ai] .vr-book-bar span:first-child{background:#234d3c}
+body[data-vr-page=ai] .vr-book-bar span:last-child{background:#a0b8a7}
+body[data-vr-page=ai] .vr-book-legend{display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap;font-size:12px;font-variant-numeric:tabular-nums}
+body[data-vr-page=ai] .vr-book-legend span{display:flex;gap:5px;align-items:center}
+body[data-vr-page=ai] .vr-book-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+@media(max-width:600px){body[data-vr-page=ai] .vr-snapshot-grid{grid-template-columns:1fr 1fr}body[data-vr-page=ai] .vr-snapshot{padding:12px 14px}}
